@@ -573,7 +573,7 @@ export const services = [
     related: ['interiores', 'oficinas', 'gimnasios'],
   },
   {
-    slug: 'oficinas', label: 'Oficinas', title: 'Limpieza de oficinas', img: 'oficinas', category: 'profesional',
+    slug: 'oficinas', label: 'Oficinas', title: 'Limpieza de oficinas', img: 'oficinas', category: 'profesional', video: 'lumis-oficina',
     line: 'Un buen lugar para trabajar.',
     card: 'Mantenimiento diario o semanal de puestos, salas, office y aseos, adaptado a tu horario.',
     tags: ['Mantenimiento', 'Fuera de horario', 'Despachos'],
@@ -626,7 +626,7 @@ export const services = [
     related: ['cristales', 'desinfeccion-interiores', 'abrillantado-suelos'],
   },
   {
-    slug: 'gimnasios', label: 'Gimnasios', title: 'Limpieza de gimnasios', img: 'gimnasios', category: 'profesional',
+    slug: 'gimnasios', label: 'Gimnasios', title: 'Limpieza de gimnasios', img: 'real-gimnasio-sala', real: true, category: 'profesional',
     line: 'Espacios que invitan a moverse.',
     card: 'Salas, máquinas, vestuarios y duchas limpios e higienizados para tus clientes.',
     tags: ['Vestuarios', 'Máquinas', 'Salas'],
@@ -1148,3 +1148,17 @@ export const zonas = {
     ['¿Están todos los servicios disponibles en todas las zonas?', 'Sí, los servicios son los mismos en toda la zona. Para trabajos grandes, como naves o fachadas, lo confirmamos al ver el espacio.'],
   ],
 };
+
+// ---------- Trabajos reales de Lumis (material de octubre de 2026) ----------
+// Los nombres y logotipos de los clientes están difuminados hasta tener su permiso.
+export const trabajos = [
+  { img: 'real-gimnasio-sala', w: 1536, h: 1152, title: 'Sala de actividades de un gimnasio', desc: 'Suelo reluciente y material en orden, listo para la primera clase.', alt: 'Limpieza de gimnasio en Zaragoza: sala de actividades con el suelo reluciente', services: ['gimnasios'] },
+  { img: 'real-luis-oficina', w: 1200, h: 1600, title: 'Luis, trabajando en una oficina', desc: 'Mesas, puestos de trabajo y zonas comunes.', alt: 'Luis, de Limpiezas Lumis, limpiando una oficina en Zaragoza', services: ['oficinas'] },
+  { img: 'real-cocina-restaurante', w: 1536, h: 1152, title: 'Cocina de un restaurante', desc: 'Fogones, superficies de acero y suelo, listos para el servicio.', alt: 'Limpieza de la cocina industrial de un restaurante en Zaragoza', services: ['limpieza-general', 'desinfeccion-interiores'] },
+  { img: 'real-cristales-local', w: 1536, h: 1152, title: 'Cristaleras de un local', desc: 'Escaparates y puerta a pie de calle, en la Vía Hispanidad.', alt: 'Limpieza de cristales de un local comercial en la Vía Hispanidad, Zaragoza', services: ['cristales'] },
+  { img: 'real-gimnasio-entrada', w: 1536, h: 2048, title: 'Acceso a la sala de musculación', desc: 'Puertas de cristal sin huellas y suelos limpios.', alt: 'Limpieza de gimnasio en Zaragoza: puertas de cristal y sala de musculación', services: ['gimnasios', 'cristales'] },
+  { img: 'real-comedor-restaurante', w: 1536, h: 1152, title: 'Comedor de un restaurante', desc: 'Mesas, sillas y suelo, preparados para abrir.', alt: 'Limpieza del comedor de un restaurante en Zaragoza', services: ['limpieza-general'] },
+  { img: 'real-cristales-oficina', w: 1536, h: 609, wide: true, title: 'Fachada acristalada de una oficina', desc: 'Cristales a pie de calle, por dentro y por fuera.', alt: 'Limpieza de cristales de la fachada de una oficina en Zaragoza', services: ['cristales', 'oficinas'] },
+  { img: 'real-escaparates-galeria', w: 1200, h: 1600, title: 'Escaparates de una galería comercial', desc: 'Grandes cristaleras de locales en zona comercial.', alt: 'Limpieza de escaparates en una galería comercial de Zaragoza', services: ['cristales'] },
+  { img: 'real-cristales-local-2', w: 1200, h: 1600, title: 'Esquina acristalada', desc: 'El mismo local, visto desde la otra calle.', alt: 'Cristaleras limpias de un local en esquina en Zaragoza', services: ['cristales'] },
+];

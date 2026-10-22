@@ -4,14 +4,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  about, anniversary, zonas,
+  about, anniversary, zonas, trabajos,
   business as B, groups, services, destacados, pillars, generalFaq, reviews, reviewsUrl, reviewWriteUrl,
   method, quoteChecklist, commitments, tools, serviceModes, loveThemes,
 } from './content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] || root);
-const V = '13';
+const V = '14';
 
 const bySlug = Object.fromEntries(services.map(s => [s.slug, s]));
 // Servicios destacados, en el orden elegido por la clienta.
@@ -174,7 +174,7 @@ function footer(msg) {
 <a href="mailto:${B.email}">${icon('mail')} ${B.email}</a>
 <p><a href="zonas.html">${icon('pin')} ${B.city} y hasta 40 min alrededor</a></p></div>
 </div>
-<div class="ftr-bottom"><span>© <span data-year>2026</span> ${B.name}. Todos los derechos reservados.</span><span class="ftr-legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></span><span>Las fotografías de la web son ejemplos visuales ilustrativos.</span><a href="#top">Volver arriba ↑</a></div>
+<div class="ftr-bottom"><span>© <span data-year>2026</span> ${B.name}. Todos los derechos reservados.</span><span class="ftr-legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></span><span>Las fotos marcadas como «Trabajo real» son de Lumis; el resto son ejemplos ilustrativos.</span><a href="#top">Volver arriba ↑</a></div>
 </footer>
 <nav class="dock" aria-label="Acciones rápidas"><a href="${tel}">${icon('phone')}<span>Llamar</span></a>${btnBook('Agendar', '', 'dock-main')}<a href="${wa(msg)}" target="_blank" rel="noopener">${icon('wa')}<span>WhatsApp</span></a></nav>
 <a class="wa-fab" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${icon('wa')}</a>`;
@@ -213,11 +213,15 @@ function bookingDialog() {
 const BIZ_ID = SITE + '#empresa';
 const CRUMB = { 'quienes-somos': 'Quiénes somos', zonas: 'Zonas de trabajo', opiniones: 'Opiniones', 'como-trabajamos': 'Cómo trabajamos', contacto: 'Contacto', 'aviso-legal': 'Aviso legal', privacidad: 'Política de privacidad', cookies: 'Política de cookies' };
 const AREA = [{ '@type': 'City', name: B.city }, { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: 41.6488, longitude: -0.8891 }, geoRadius: 45000 }];
+const VIDEOS = {
+  'lumis-trabajo': { name: 'Limpieza de cristales en Zaragoza: trabajo real de Limpiezas Lumis', desc: 'Limpieza de la cristalera de la fachada de un restaurante en Zaragoza.', date: '2026-09-29', dur: 'PT8S' },
+  'lumis-oficina': { name: 'Limpieza de oficinas en Zaragoza: Luis, de Limpiezas Lumis, trabajando', desc: 'Luis limpia ventanas, mobiliario y equipos de una oficina en Zaragoza.', date: '2026-10-22', dur: 'PT18S' },
+};
 const faqNode = list => ({ '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const jsonLd = current => {
   const graph = [{
     '@type': 'HousekeepingService', '@id': BIZ_ID, name: B.name, url: SITE, telephone: B.phoneIntl, email: B.email,
-    logo: `${SITE}assets/images/icon-512.png`, image: `${SITE}assets/images/og/og-home.jpg`,
+    logo: `${SITE}assets/images/icon-512.png`, image: [`${SITE}assets/images/og/og-home.jpg`, ...trabajos.map(t => `${SITE}assets/images/${t.img}.jpg`)],
     founder: { '@type': 'Person', name: B.owner }, foundingDate: '2025-10', areaServed: AREA,
     address: { '@type': 'PostalAddress', streetAddress: 'Calle Monasterio de Siresa, 34, local 19', postalCode: '50002', addressLocality: B.city, addressRegion: 'Zaragoza', addressCountry: 'ES' },
     sameAs: [B.instagram, B.tiktok],
@@ -231,7 +235,9 @@ const jsonLd = current => {
   if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
   if (s) {
     graph.push({ '@type': 'Service', '@id': pageUrl(current) + '#servicio', name: `${s.title} en ${B.city}`, serviceType: s.title, description: s.lead,
-      url: pageUrl(current), image: `${SITE}assets/images/${s.img}.jpg`, provider: { '@id': BIZ_ID }, areaServed: AREA });
+      url: pageUrl(current), image: [`${SITE}assets/images/${s.img}.jpg`, ...trabajos.filter(t => t.services.includes(s.slug)).map(t => `${SITE}assets/images/${t.img}.jpg`)], provider: { '@id': BIZ_ID }, areaServed: AREA });
+    const v = s.video && VIDEOS[s.video];
+    if (v) graph.push({ '@type': 'VideoObject', name: v.name, description: v.desc, thumbnailUrl: `${SITE}assets/video/${s.video}.jpg`, contentUrl: `${SITE}assets/video/${s.video}.mp4`, uploadDate: v.date, duration: v.dur, publisher: { '@id': BIZ_ID } });
     if (s.faq && s.faq.length) graph.push(faqNode(s.faq));
   }
   if (current === 'contacto') graph.push(faqNode(generalFaq));
@@ -304,6 +310,16 @@ const serviceCard = (s, extra = '') => `<a class="card reveal" href="${s.slug}.h
 <div class="card-media">${img(s.img, '', { sizes: '(max-width: 760px) 40vw, 24vw' })}<span class="card-cat">${groups.find(g => g.id === s.category).label}</span>${isFeat(s) ? '<span class="card-star">Destacado</span>' : ''}</div>
 <div class="card-body"><h3>${s.title}</h3><p>${esc(s.card)}</p><div class="card-foot"><span class="tags">${s.tags.map(t => `<i>${t}</i>`).join('')}</span><span class="card-go">${icon('up')}</span></div></div>
 </a>`;
+
+// Galería de trabajos reales (fotos de Lumis). Cada foto lleva su descripción para Google.
+const realImg = (t, sizes) => `<img src="assets/images/${t.img}.webp" srcset="assets/images/${t.img}-sm.webp 640w, assets/images/${t.img}-md.webp 1024w, assets/images/${t.img}.webp ${t.w}w" sizes="${sizes}" alt="${esc(t.alt)}" width="${t.w}" height="${t.h}" loading="lazy" decoding="async">`;
+const realGallery = (list, { eyebrow = 'Trabajos reales', title = 'Trabajos reales <em>de Lumis.</em>', lead = '' } = {}) => list.length ? `
+<section class="sec real-works">
+<div class="wrap">
+<div class="sec-head reveal"><div><span class="eyebrow">${icon('camera')} ${eyebrow}</span><h2>${title}</h2></div>${lead ? `<p>${lead}</p>` : ''}</div>
+<div class="real-grid${list.reduce((n, t) => n + (t.wide ? 2 : 1), 0) === 2 ? ' two' : ''}">${list.map((t, i) => `<figure class="real-item${t.wide ? ' wide' : ''} reveal" style="--d:${(i % 3) * 70}ms"><div class="real-media">${realImg(t, t.wide ? '(max-width: 760px) 92vw, 62vw' : '(max-width: 760px) 92vw, 31vw')}<span class="real-badge">${icon('check')} Trabajo real</span></div><figcaption><b>${esc(t.title)}</b><span>${esc(t.desc)}</span></figcaption></figure>`).join('')}</div>
+</div>
+</section>` : '';
 
 // Vídeo vertical dentro de un marco de móvil. Solo se carga y reproduce cuando está en pantalla.
 const phoneVideo = ({ name, label, alt, cls = '' }) => `<figure class="phone ${cls}" data-video>
@@ -405,6 +421,8 @@ ${wave('wave-top', 'var(--bg)')}
 ${wave('wave-bottom', '#fff')}
 </section>
 
+${realGallery(trabajos.slice(0, 6), { title: 'Así quedan los espacios <em>que limpiamos.</em>', lead: 'Fotos reales de trabajos de Lumis en Zaragoza: gimnasios, oficinas, restaurantes y locales comerciales.' })}
+
 <section class="sec reviews" id="opiniones">
 <div class="wrap">
 <div class="sec-head reveal"><div><span class="eyebrow">${icon('star')} Opiniones reales</span><h2>Lo que dicen <em>nuestros clientes.</em></h2></div><div class="rv-summary">${stars(5)}<p>Reseñas publicadas en Google por clientes de viviendas, clínicas, restaurantes y gimnasios de ${B.city}.</p><a class="link" href="opiniones.html">Ver todas las opiniones ${icon('arrow')}</a></div></div>
@@ -420,7 +438,7 @@ ${wave('wave-bottom', '#fff')}
 <div class="filters" role="group" aria-label="Filtrar servicios"><button type="button" class="filter on" data-filter="all" aria-pressed="true">Todos <span>${services.length}</span></button>${groups.map(g => `<button type="button" class="filter" data-filter="${g.id}" aria-pressed="false">${icon(groupIcon[g.id])}${g.label} <span>${services.filter(s => s.category === g.id).length}</span></button>`).join('')}</div>
 <p class="sr" aria-live="polite" data-filter-status></p>
 <div class="cards">${services.map(s => serviceCard(s)).join('')}</div>
-<p class="note">Las fotografías son ejemplos visuales ilustrativos.</p>
+<p class="note">Algunas fotografías son ejemplos ilustrativos. Las marcadas como «Trabajo real» son de trabajos de Lumis.</p>
 </div>
 </section>
 
@@ -478,7 +496,7 @@ function servicePage(s) {
   const idealIcons = ['home', 'building', 'sun', 'heart'];
   const main = `
 <section class="stage svc-cover">
-<div class="svc-cover-img">${img(s.img, `${s.title} (ejemplo ilustrativo)`, { eager: true, sizes: '100vw' })}</div>
+<div class="svc-cover-img">${img(s.img, s.real ? `${s.title} en ${B.city}: trabajo real de ${B.name}` : `${s.title} (ejemplo ilustrativo)`, { eager: true, sizes: '100vw' })}</div>
 <div class="svc-cover-shade" aria-hidden="true"></div>
 <canvas class="stage-canvas" aria-hidden="true"></canvas>
 <nav class="crumbs wrap" aria-label="Ruta"><a href="index.html">Inicio</a>${icon('chevron')}<a href="index.html#servicios">Servicios</a>${icon('chevron')}<span aria-current="page">${s.title}</span></nav>
@@ -579,6 +597,8 @@ ${reviewAsk()}
 <div class="reveal">${faqList(s.faq)}</div>
 </div>
 </section>
+
+${realGallery(trabajos.filter(t => t.services.includes(s.slug)), { title: `${s.title}: <em>trabajos reales.</em>`, lead: `Fotos de trabajos de Lumis en ${B.city}. Así queda cuando terminamos.` })}
 
 <section class="sec related">
 <div class="wrap">
@@ -915,7 +935,7 @@ ${titularBlock()}
 
 <h2>4. Propiedad intelectual e industrial</h2>
 <p>El diseño de la web, sus textos, el logotipo y la marca ${B.name} pertenecen a su titular o se usan con autorización. Queda prohibida su reproducción, distribución o transformación sin permiso expreso, salvo para uso personal y privado.</p>
-<p>Algunas fotografías son ejemplos visuales ilustrativos y no corresponden a trabajos concretos. Las opiniones de clientes proceden de reseñas públicas de Google y pertenecen a sus autores.</p>
+<p>Las fotografías marcadas como «Trabajo real» corresponden a trabajos de Limpiezas Lumis; en ellas se han difuminado los nombres y logotipos de terceros. El resto son ejemplos visuales ilustrativos y no corresponden a trabajos concretos. Las opiniones de clientes proceden de reseñas públicas de Google y pertenecen a sus autores.</p>
 
 <h2>5. Responsabilidad</h2>
 <p>La información de la web es orientativa. Las características de cada servicio y su precio se concretan en el presupuesto correspondiente. ${B.name} procura que la información sea correcta y esté actualizada, pero no se hace responsable de errores puntuales ni de interrupciones del servicio por causas técnicas ajenas.</p>
