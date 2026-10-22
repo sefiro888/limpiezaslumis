@@ -648,3 +648,41 @@ html,body{overflow-x:clip}
 @media (max-width:980px){.real-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.real-grid{grid-template-columns:1fr}.real-item.wide{grid-column:auto}.real-item.wide .real-media{aspect-ratio:2.5/1}}
 .real-grid.two{grid-template-columns:1fr 1fr}@media (max-width:640px){.real-grid.two{grid-template-columns:1fr}}
+
+/* Accesibilidad: contraste del botón de WhatsApp de la barra inferior y del número de los filtros */
+@media (max-width:980px){.dock a:last-child{color:#053d22}.dock a:last-child .i{color:#053d22}}
+.filter span{color:var(--navy)}
+
+/* Localidades */
+.loc-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,5vw,70px);align-items:start}
+.loc-grid .lead{margin:16px 0 0}
+.loc-types{background:var(--ice);border:1px solid var(--line);border-radius:28px;padding:28px}
+.loc-types .family-skills-t{color:var(--blue)}
+.loc-route{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-weight:700;color:var(--navy)}
+.loc-route .i{width:18px;height:18px;color:var(--blue);flex:none}
+.zone-towns a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+
+/* Guías */
+.guide-hero-img{margin:0;border-radius:32px;overflow:hidden;aspect-ratio:4/3;border:8px solid #fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.65)}
+.guide-hero-img img{width:100%;height:100%;object-fit:cover}
+.guide-grid{display:grid;grid-template-columns:1fr 340px;gap:clamp(30px,5vw,70px);align-items:start}
+.guide-doc{max-width:760px}
+.guide-doc h2{font-size:clamp(24px,2.6vw,32px);margin:34px 0 12px}
+.guide-doc h2:first-child{margin-top:0}
+.guide-doc p,.guide-doc li{font-size:17px;line-height:1.8;color:var(--ink)}
+.guide-doc ul{padding-left:22px;margin:0}
+.guide-doc li{margin-bottom:8px}
+.guide-date{margin-top:30px;font-size:14px!important;color:var(--muted)!important}
+.guide-aside{position:sticky;top:110px}
+.guide-box{background:linear-gradient(160deg,var(--ice),#fff);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--sh)}
+.guide-box h3{font-size:24px;margin:10px 0 8px}
+.guide-box p{color:var(--muted);margin:0 0 18px}
+.guide-box .btn{margin-top:10px}
+.guide-link-sec{padding-top:0;padding-bottom:0}
+.guide-link{display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:24px;background:var(--ice);border:1px solid var(--line);color:var(--navy);transition:border-color .2s,transform .2s}
+.guide-link:hover{border-color:var(--sky);transform:translateY(-2px)}
+.guide-link-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#fff;color:var(--blue);flex:none}
+.guide-link small{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--blue)}
+.guide-link b{display:block;font-size:18px;line-height:1.3}
+.guide-link>.i:last-child{margin-left:auto;width:22px;height:22px;color:var(--blue);flex:none}
+@media (max-width:980px){.loc-grid,.guide-grid{grid-template-columns:1fr}.guide-aside{position:static}}

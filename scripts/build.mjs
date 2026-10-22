@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { localidades, guias } from './content-seo.mjs';
 import {
   about, anniversary, zonas, trabajos,
   business as B, groups, services, destacados, pillars, generalFaq, reviews, reviewsUrl, reviewWriteUrl,
@@ -11,7 +12,7 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] || root);
-const V = '14';
+const V = '15';
 
 const bySlug = Object.fromEntries(services.map(s => [s.slug, s]));
 // Servicios destacados, en el orden elegido por la clienta.
@@ -124,7 +125,7 @@ function header(current) {
 ${PAGES.slice(1).map(([k, l]) => `<a href="${k}.html"${cur(current, k)}>${l}</a>`).join('\n')}
 </nav>
 <div class="hdr-actions">
-<a class="hdr-tel" href="${tel}">${icon('phone')}<span>${B.phone}</span></a>
+<a class="hdr-tel" href="${tel}" aria-label="Llamar al ${B.phone}">${icon('phone')}<span>${B.phone}</span></a>
 ${btnBook('Agendar', isSvc ? current : '', 'btn btn-primary btn-sm hdr-book')}
 <button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
 </div>
@@ -143,9 +144,9 @@ function mobileNav(current, msg) {
 <details class="mnav-svc" style="--i:1"${bySlug[current] ? ' open' : ''}><summary><span>Servicios <small>${services.length}</small></span>${icon('chevron')}</summary>
 <div class="mnav-groups">${groups.map(g => `<div><p>${icon(groupIcon[g.id])}${g.label}</p><ul>${services.filter(s => s.category === g.id).map(s => `<li><a href="${s.slug}.html"${cur(current, s.slug)}>${s.label}</a></li>`).join('')}</ul></div>`).join('')}</div>
 </details>
-${[...PAGES.slice(1), ['zonas', 'Zonas de trabajo']].map(([k, l], i) => `<a href="${k}.html" style="--i:${i + 2}"${cur(current, k)}><span>${l}</span>${extras[k] || ''}${icon('arrow')}</a>`).join('\n')}
+${[...PAGES.slice(1), ['zonas', 'Zonas de trabajo'], ['guias', 'Guías y consejos']].map(([k, l], i) => `<a href="${k}.html" style="--i:${i + 2}"${cur(current, k)}><span>${l}</span>${extras[k] || ''}${icon('arrow')}</a>`).join('\n')}
 </nav>
-<div class="mnav-foot" style="--i:9">
+<div class="mnav-foot" style="--i:10">
 ${btnBook('Agendar cita', bySlug[current] ? current : '', 'btn btn-light btn-block')}
 <div class="mnav-contact"><a href="${tel}">${icon('phone')} Llamar</a><a href="${wa(msg)}" target="_blank" rel="noopener">${icon('wa')} WhatsApp</a></div>
 ${socialLinks('social-mnav')}
@@ -166,7 +167,7 @@ function footer(msg) {
 <div class="ftr-grid">
 <div class="ftr-brand"><img src="assets/images/logo-lumis.webp" width="380" height="444" alt="${B.name}" loading="lazy"><p>Servicio integral de limpieza en ${B.city}. Cristales, toldos, garajes, viviendas, comunidades y empresas con productos y técnicas de alta calidad.</p>${socialLinks('social-ftr')}</div>
 <div class="ftr-col ftr-svc"><h3>Servicios</h3><ul>${services.map(s => `<li><a href="${s.slug}.html">${s.label}</a></li>`).join('')}</ul></div>
-<div class="ftr-col"><h3>Lumis</h3><ul>${PAGES.map(([k, l]) => `<li><a href="${k}.html">${l}</a></li>`).join('')}<li><a href="zonas.html">Zonas de trabajo</a></li></ul></div>
+<div class="ftr-col"><h3>Lumis</h3><ul>${PAGES.map(([k, l]) => `<li><a href="${k}.html">${l}</a></li>`).join('')}<li><a href="zonas.html">Zonas de trabajo</a></li><li><a href="guias.html">Guías y consejos</a></li></ul></div>
 <div class="ftr-col ftr-contact"><h3>Contacto</h3>
 <a class="ftr-phone" href="${tel}">${B.phone}</a>
 <a href="tel:${B.landlineIntl}">${icon('phone')} ${B.landline}</a>
@@ -211,7 +212,7 @@ function bookingDialog() {
 
 // Datos para Google: la empresa en todas las páginas y, según la página, migas de pan, servicio y preguntas frecuentes.
 const BIZ_ID = SITE + '#empresa';
-const CRUMB = { 'quienes-somos': 'Quiénes somos', zonas: 'Zonas de trabajo', opiniones: 'Opiniones', 'como-trabajamos': 'Cómo trabajamos', contacto: 'Contacto', 'aviso-legal': 'Aviso legal', privacidad: 'Política de privacidad', cookies: 'Política de cookies' };
+const CRUMB = { guias: 'Guías y consejos', 'quienes-somos': 'Quiénes somos', zonas: 'Zonas de trabajo', opiniones: 'Opiniones', 'como-trabajamos': 'Cómo trabajamos', contacto: 'Contacto', 'aviso-legal': 'Aviso legal', privacidad: 'Política de privacidad', cookies: 'Política de cookies' };
 const AREA = [{ '@type': 'City', name: B.city }, { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: 41.6488, longitude: -0.8891 }, geoRadius: 45000 }];
 const VIDEOS = {
   'lumis-trabajo': { name: 'Limpieza de cristales en Zaragoza: trabajo real de Limpiezas Lumis', desc: 'Limpieza de la cristalera de la fachada de un restaurante en Zaragoza.', date: '2026-09-29', dur: 'PT8S' },
@@ -231,6 +232,8 @@ const jsonLd = current => {
   const s = bySlug[current];
   const crumbs = [['Inicio', SITE]];
   if (s) crumbs.push(['Servicios', SITE + '#servicios'], [s.title, pageUrl(current)]);
+  else if (LOC[current]) crumbs.push(['Zonas de trabajo', pageUrl('zonas')], [`Limpieza en ${LOC[current].name}`, pageUrl(current)]);
+  else if (GUIA[current]) crumbs.push(['Guías', pageUrl('guias')], [GUIA[current].short, pageUrl(current)]);
   else if (CRUMB[current]) crumbs.push([CRUMB[current], pageUrl(current)]);
   if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
   if (s) {
@@ -242,6 +245,10 @@ const jsonLd = current => {
   }
   if (current === 'contacto') graph.push(faqNode(generalFaq));
   if (current === 'zonas') graph.push(faqNode(zonas.faq));
+  const l = LOC[current];
+  if (l) { graph.push({ '@type': 'Service', '@id': pageUrl(current) + '#servicio', name: `Servicio de limpieza en ${l.name}`, serviceType: 'Servicio de limpieza', url: pageUrl(current), provider: { '@id': BIZ_ID }, areaServed: { '@type': 'City', name: l.name } }); graph.push(faqNode(l.faq)); }
+  const g = GUIA[current];
+  if (g) { graph.push({ '@type': 'Article', headline: g.title, description: g.desc, image: `${SITE}assets/images/${g.img}.jpg`, datePublished: g.date, dateModified: g.date, inLanguage: 'es-ES', author: { '@id': BIZ_ID }, publisher: { '@id': BIZ_ID }, mainEntityOfPage: pageUrl(current) }); graph.push(faqNode(g.faq)); }
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 };
 
@@ -307,7 +314,7 @@ const compareBlock = (pair, label) => `<div class="cmp" data-compare style="--po
 </div>`;
 
 const serviceCard = (s, extra = '') => `<a class="card reveal" href="${s.slug}.html" data-cat="${s.category}"${extra}>
-<div class="card-media">${img(s.img, '', { sizes: '(max-width: 760px) 40vw, 24vw' })}<span class="card-cat">${groups.find(g => g.id === s.category).label}</span>${isFeat(s) ? '<span class="card-star">Destacado</span>' : ''}</div>
+<div class="card-media">${img(s.img, `${s.title} en ${B.city}`, { sizes: '(max-width: 760px) 40vw, 24vw' })}<span class="card-cat">${groups.find(g => g.id === s.category).label}</span>${isFeat(s) ? '<span class="card-star">Destacado</span>' : ''}</div>
 <div class="card-body"><h3>${s.title}</h3><p>${esc(s.card)}</p><div class="card-foot"><span class="tags">${s.tags.map(t => `<i>${t}</i>`).join('')}</span><span class="card-go">${icon('up')}</span></div></div>
 </a>`;
 
@@ -323,7 +330,7 @@ const realGallery = (list, { eyebrow = 'Trabajos reales', title = 'Trabajos real
 
 // Vídeo vertical dentro de un marco de móvil. Solo se carga y reproduce cuando está en pantalla.
 const phoneVideo = ({ name, label, alt, cls = '' }) => `<figure class="phone ${cls}" data-video>
-<video muted loop playsinline preload="none" poster="assets/video/${name}.webp" aria-label="${esc(alt)}"><source src="assets/video/${name}.mp4" type="video/mp4"></video>
+<video muted loop playsinline preload="none" poster="assets/video/${name}.webp" aria-label="${esc(alt)}"><source src="assets/video/${name}.mp4" type="video/mp4"><track kind="captions" src="assets/video/${name}.vtt" srclang="es" label="Español"></video>
 <button type="button" class="phone-toggle" aria-label="Pausar vídeo" aria-pressed="false"><span class="ico-pause" aria-hidden="true"></span></button>
 ${label ? `<figcaption class="phone-tag"><i></i>${label}</figcaption>` : ''}
 </figure>`;
@@ -331,7 +338,7 @@ ${label ? `<figcaption class="phone-tag"><i></i>${label}</figcaption>` : ''}
 // Cinta de servicios en movimiento, discreta y elegante.
 const strip = () => {
   const row = services.map(s => `<a href="${s.slug}.html">${s.label}</a>${icon('spark')}`).join('');
-  return `<section class="strip" aria-label="Nuestros servicios"><div class="strip-row"><div class="strip-track">${row}</div><div class="strip-track" aria-hidden="true">${row}</div></div></section>`;
+  return `<section class="strip" aria-label="Nuestros servicios"><div class="strip-row"><div class="strip-track">${row}</div><div class="strip-track" aria-hidden="true" inert>${row}</div></div></section>`;
 };
 
 // Cabecera de páginas interiores.
@@ -598,6 +605,7 @@ ${reviewAsk()}
 </div>
 </section>
 
+${guias.filter(g => g.service === s.slug).map(g => `<section class="sec guide-link-sec"><div class="wrap"><a class="guide-link reveal" href="${g.slug}.html"><span class="guide-link-ico">${icon('plan')}</span><span><small>Guía</small><b>${esc(g.title)}</b></span>${icon('arrow')}</a></div></section>`).join('')}
 ${realGallery(trabajos.filter(t => t.services.includes(s.slug)), { title: `${s.title}: <em>trabajos reales.</em>`, lead: `Fotos de trabajos de Lumis en ${B.city}. Así queda cuando terminamos.` })}
 
 <section class="sec related">
@@ -654,7 +662,7 @@ ${pageHero({
 <a class="btn btn-light" href="${reviewWriteUrl}" target="_blank" rel="noopener">${icon('star')}<span>Dejar mi reseña en Google</span></a>
 </div>
 </section>`;
-  return page({ title: `Opiniones de clientes | ${B.name}`, desc: `Opiniones reales en Google de clientes de ${B.name} en ${B.city}: limpieza de cristales, toldos, viviendas, clínicas, restaurantes y gimnasios.`, bodyClass: 'is-page', current: 'opiniones', main });
+  return page({ title: `Opiniones reales de clientes en Zaragoza · 5 estrellas | ${B.name}`, desc: `Opiniones reales en Google de clientes de ${B.name} en ${B.city}: limpieza de cristales, toldos, viviendas, clínicas, restaurantes y gimnasios.`, bodyClass: 'is-page', current: 'opiniones', main });
 }
 
 // ---------- Quiénes somos ----------
@@ -735,7 +743,7 @@ ${wave('wave-bottom')}
 <p class="about-more reveal"><a class="link" href="opiniones.html">Ver todas las opiniones ${icon('arrow')}</a></p>
 </div>
 </section>`;
-  return page({ title: `Quiénes somos | ${B.name} · La historia de Luis`, desc: `Conoce a ${B.owner}, fundador de ${B.name}: desde 2021 en la limpieza de cristales y oficinas en ${B.city} y con empresa propia desde octubre de 2025. Trabajamos hasta 40 minutos de ${B.city}.`, bodyClass: 'is-page', current: 'quienes-somos', main, msg: 'Hola Luis, he leído vuestra historia en la web y me gustaría pedir un presupuesto.' });
+  return page({ title: `Quiénes somos: Luis y su empresa de limpieza en Zaragoza | ${B.name}`, desc: `Conoce a ${B.owner}, fundador de ${B.name}: desde 2021 en la limpieza de cristales y oficinas en ${B.city} y con empresa propia desde octubre de 2025. Trabajamos hasta 40 minutos de ${B.city}.`, bodyClass: 'is-page', current: 'quienes-somos', main, msg: 'Hola Luis, he leído vuestra historia en la web y me gustaría pedir un presupuesto.' });
 }
 
 // ---------- Zonas de trabajo ----------
@@ -762,7 +770,7 @@ ${pageHero({
 ${wave('wave-top', 'var(--bg)')}
 <div class="wrap">
 <div class="sec-head reveal"><div><span class="eyebrow on-dark">${icon('pin')} Alrededores</span><h2>Municipios a menos <em>de 40 minutos.</em></h2></div><p>Una lista orientativa. Si tu pueblo no aparece pero está cerca, escríbenos y te lo confirmamos.</p></div>
-<div class="zone-groups">${zonas.municipios.map(([dir, via, towns], i) => `<article class="ideal-card reveal" style="--d:${i * 70}ms"><span class="ideal-ico">${icon('pin')}</span><h3>${dir}</h3><p class="zone-via">${via}</p><ul class="zone-towns">${towns.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>
+<div class="zone-groups">${zonas.municipios.map(([dir, via, towns], i) => `<article class="ideal-card reveal" style="--d:${i * 70}ms"><span class="ideal-ico">${icon('pin')}</span><h3>${dir}</h3><p class="zone-via">${via}</p><ul class="zone-towns">${towns.map(x => LOC_BY_NAME[x] ? `<li><a href="${LOC_BY_NAME[x].slug}.html">${esc(x)}</a></li>` : `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>
 </div>
 ${wave('wave-bottom')}
 </section>
@@ -788,6 +796,130 @@ ${wave('wave-bottom')}
 </div>
 </section>`;
   return page({ title: `Limpieza en Zaragoza y alrededores · Zonas de trabajo | ${B.name}`, desc: `${B.name} trabaja en todos los barrios de ${B.city} y hasta 40 minutos alrededor: Utebo, Cuarte de Huerva, Cadrete, La Muela, Villanueva de Gállego, Zuera, La Puebla de Alfindén y más.`, bodyClass: 'is-page', current: 'zonas', main, msg: 'Hola Lumis, ¿trabajáis en mi zona? Estoy en ' });
+}
+
+// ---------- Localidades ----------
+const LOC = Object.fromEntries(localidades.map(l => [l.slug, l]));
+const LOC_BY_NAME = Object.fromEntries(localidades.map(l => [l.name, l]));
+function localidadPage(l) {
+  const svc = l.servicios.map(k => bySlug[k]);
+  const faq = [...l.faq,
+    [`¿La visita para el presupuesto en ${l.name} es gratis?`, `Sí. ${l.name} está a ${l.tiempo} de Zaragoza, dentro de nuestra zona, así que vamos a ver el espacio sin coste y te damos un presupuesto gratis y sin compromiso.`],
+    ['¿Qué otras zonas cubrís?', `Toda Zaragoza y los municipios a menos de unos 40 minutos. Puedes ver la lista completa en la página de zonas de trabajo.`]];
+  // Reseñas distintas en cada localidad (rotando la lista), para no repetir el mismo bloque en todas
+  const pool = reviews.filter(r => !r.highlight); const n0 = localidades.indexOf(l) * 2;
+  const rv = [0, 1].map(k => pool[(n0 + k) % pool.length]);
+  const msg = `Hola Lumis, estoy en ${l.name} y me gustaría pedir un presupuesto.`;
+  const main = `
+${pageHero({
+    free: true, crumb: `Limpieza en ${l.name}`, eyebrow: `${icon('pin')} Zona ${l.dir} de ${B.city}`,
+    title: `Empresa de limpieza <em>en ${l.name}.</em>`,
+    lead: esc(l.intro),
+    ctas: `${btnBook('Pedir presupuesto gratis')}<a class="btn btn-ghost" href="${wa(msg)}" target="_blank" rel="noopener">${icon('wa')}<span>Escríbenos por WhatsApp</span></a>`,
+    visual: `<div class="map-card" aria-hidden="true"><div class="map-rings"><i></i><i></i><i></i></div><span class="map-pin">${icon('pin')}</span><p><b>${l.name}</b><small>a ${l.tiempo} de ${B.city}</small></p></div>`,
+  })}
+
+<section class="sec">
+<div class="wrap loc-grid">
+<div class="reveal"><span class="eyebrow">${icon('home')} Limpieza en ${l.name}</span><h2>Lo que más limpiamos <em>en ${l.name}.</em></h2>${l.texto.map(p => `<p class="lead">${esc(p)}</p>`).join('')}</div>
+<div class="loc-types reveal"><p class="family-skills-t">${icon('check')} Trabajamos en</p><ul class="about-chips zone-chips">${l.tipos.map(x => `<li>${icon('check')}${esc(x)}</li>`).join('')}</ul>
+<p class="loc-route">${icon('pin')} Desde ${B.city} por ${l.via}: ${l.tiempo}.</p></div>
+</div>
+</section>
+
+<section class="sec catalog">
+<div class="wrap">
+<div class="sec-head reveal"><div><span class="eyebrow">${icon('layers')} Servicios en ${l.name}</span><h2>Los más pedidos <em>en ${l.name}.</em></h2></div><a class="link" href="index.html#servicios">Ver los ${services.length} servicios ${icon('arrow')}</a></div>
+<ul class="zone-svc reveal">${svc.map(s => `<li><a href="${s.slug}.html">${icon('arrow')}<span>${s.title} en ${l.name}</span></a></li>`).join('')}</ul>
+</div>
+</section>
+
+<section class="sec ideal ideal-dark">
+<canvas class="stage-canvas" aria-hidden="true"></canvas>
+${wave('wave-top', 'var(--bg)')}
+<div class="wrap">
+<div class="sec-head reveal"><div><span class="eyebrow on-dark">${icon('heart')} Por qué Lumis</span><h2>Cerca de ${l.name}, <em>con trato directo.</em></h2></div></div>
+<div class="ideal-grid ideal-grid-3">${[['pin', 'Llegamos en ' + l.tiempo, `${l.name} está dentro de nuestra zona habitual, a ${l.tiempo} de ${B.city} por ${l.via}.`], ['check', 'Visita y presupuesto gratis', 'Vamos a ver el espacio sin coste y te damos un presupuesto cerrado y sin compromiso.'], ['user', 'Hablas con Luis', 'Sin intermediarios: quien te da el presupuesto es quien se encarga de que todo quede bien.']].map(([ic, t, d], i) => `<article class="ideal-card reveal" style="--d:${i * 70}ms"><span class="ideal-ico">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+</div>
+${wave('wave-bottom')}
+</section>
+
+<section class="sec reviews reviews-all">
+<div class="wrap">
+<div class="sec-head reveal"><div><span class="eyebrow">${icon('star')} Opiniones en Google</span><h2>Lo que dicen <em>nuestros clientes.</em></h2></div><p>Reseñas reales de clientes de ${B.city} y alrededores.</p></div>
+<div class="rv-masonry">${rv.map((r, i) => reviewCard(r, 'rv reveal', `--d:${i * 80}ms`)).join('')}</div>
+</div>
+</section>
+
+<section class="sec faq-sec">
+<div class="wrap faq-grid">
+<div class="reveal"><span class="eyebrow">${icon('plan')} Preguntas frecuentes</span><h2>Limpieza en ${l.name}: <em>tus dudas.</em></h2><p class="lead">¿Otra pregunta? Llámanos al <a href="${tel}">${B.phone}</a>. Y si estás en otro pueblo, mira <a href="zonas.html">todas nuestras zonas</a>.</p></div>
+<div class="reveal">${faqList(faq)}</div>
+</div>
+</section>`;
+  return page({ title: `Empresa de limpieza en ${l.name} · Presupuesto gratis | ${B.name}`,
+    desc: `Limpieza en ${l.name}, a ${l.tiempo} de ${B.city}: ${svc.slice(0, 4).map(s => s.label.toLowerCase()).join(', ')} y más. Vamos a verlo y te damos presupuesto gratis.`,
+    bodyClass: 'is-page', current: l.slug, main, msg });
+}
+
+// ---------- Guías ----------
+const GUIA = Object.fromEntries(guias.map(g => [g.slug, g]));
+const guideCard = g => `<a class="card reveal" href="${g.slug}.html"><div class="card-media">${img(g.img, '', { sizes: '(max-width: 760px) 92vw, 30vw' })}<span class="card-cat">Guía</span></div><div class="card-body"><h3>${esc(g.short)}</h3><p>${esc(g.lead)}</p><div class="card-foot"><span class="tags"><i>Leer la guía</i></span><span class="card-go">${icon('up')}</span></div></div></a>`;
+function guiaPage(g) {
+  const s = bySlug[g.service];
+  const body = g.sections.map(([h, ps]) => `<h2>${esc(h)}</h2>${ps.length >= 3 ? `<ul>${ps.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ps.map(p => `<p>${esc(p)}</p>`).join('')}`).join('\n');
+  const main = `
+${pageHero({
+    free: true, crumb: esc(g.short), eyebrow: `${icon('plan')} Guía · ${s.title}`,
+    title: esc(g.title), lead: esc(g.lead),
+    ctas: `${btnBook('Pedir presupuesto gratis', s.slug)}<a class="btn btn-ghost" href="${s.slug}.html">${icon('arrow')}<span>${s.title}</span></a>`,
+    visual: `<figure class="guide-hero-img">${img(g.img, g.title, { eager: true, sizes: '(max-width: 760px) 92vw, 40vw' })}</figure>`,
+  })}
+
+<section class="sec">
+<div class="wrap guide-grid">
+<article class="guide-doc reveal">
+${body}
+<p class="guide-date">Publicado el ${new Date(g.date).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })} por ${B.name}.</p>
+</article>
+<aside class="guide-aside">
+<div class="guide-box reveal"><span class="eyebrow">${icon('check')} Visita y presupuesto gratis</span><h3>¿Te ayudamos?</h3><p>Vamos a verlo sin coste en ${B.city} y hasta 40 min alrededor, y te damos un presupuesto cerrado.</p>${btnBook('Pedir presupuesto', s.slug, 'btn btn-primary btn-block')}<a class="btn btn-soft btn-block" href="${s.slug}.html">${icon('arrow')}<span>Ver ${s.title.toLowerCase()}</span></a></div>
+</aside>
+</div>
+</section>
+
+<section class="sec faq-sec">
+<div class="wrap faq-grid">
+<div class="reveal"><span class="eyebrow">${icon('plan')} Preguntas frecuentes</span><h2>Más <em>dudas.</em></h2></div>
+<div class="reveal">${faqList(g.faq)}</div>
+</div>
+</section>
+
+<section class="sec related">
+<div class="wrap">
+<div class="sec-head reveal"><div><span class="eyebrow">${icon('plan')} Más guías</span><h2>Sigue <em>leyendo.</em></h2></div><a class="link" href="guias.html">Todas las guías ${icon('arrow')}</a></div>
+<div class="cards cards-3">${guias.filter(x => x.slug !== g.slug).slice(0, 3).map(guideCard).join('')}</div>
+</div>
+</section>`;
+  return page({ title: `${g.title} | ${B.name}`, desc: g.desc, bodyClass: 'is-page', current: g.slug, main, msg: `Hola Lumis, he leído vuestra guía y me gustaría pedir un presupuesto de ${s.title.toLowerCase()}.` });
+}
+
+function guiasPage() {
+  const main = `
+${pageHero({
+    crumb: 'Guías', eyebrow: `${icon('plan')} Guías y consejos`,
+    title: 'Consejos de limpieza <em>que funcionan.</em>',
+    lead: `Respuestas claras a las dudas que más nos hacen en ${B.city}: precios, frecuencias, fin de obra, grafitis y más.`,
+    ctas: `${btnBook('Pedir presupuesto gratis')}`,
+    visual: `<figure class="guide-hero-img">${img('general', 'Consejos de limpieza de Limpiezas Lumis', { eager: true, sizes: '(max-width: 760px) 92vw, 40vw' })}</figure>`,
+  })}
+
+<section class="sec">
+<div class="wrap">
+<div class="cards cards-3">${guias.map(guideCard).join('')}</div>
+</div>
+</section>`;
+  return page({ title: `Guías y consejos de limpieza en Zaragoza | ${B.name}`, desc: `Guías de ${B.name}: cuánto cuesta limpiar una comunidad, cada cuánto limpiar los cristales, limpieza de fin de obra, cómo quitar grafitis y limpieza de gimnasios.`, bodyClass: 'is-page', current: 'guias', main });
 }
 
 // ---------- Cómo trabajamos ----------
@@ -847,7 +979,7 @@ ${wave('wave-bottom')}
 <div class="reveal">${faqList(generalFaq)}</div>
 </div>
 </section>`;
-  return page({ title: `Cómo trabajamos | ${B.name}`, desc: `Así trabaja ${B.name} en ${B.city}: visita y presupuesto gratis y sin compromiso, puntualidad, productos adecuados y revisión final contigo.`, bodyClass: 'is-page', current: 'como-trabajamos', main });
+  return page({ title: `Cómo trabajamos: visita y presupuesto gratis en Zaragoza | ${B.name}`, desc: `Así trabaja ${B.name} en ${B.city}: visita y presupuesto gratis y sin compromiso, puntualidad, productos adecuados y revisión final contigo.`, bodyClass: 'is-page', current: 'como-trabajamos', main });
 }
 
 // ---------- Contacto ----------
@@ -889,7 +1021,7 @@ ${pageHero({
 <div class="reveal">${faqList(generalFaq)}</div>
 </div>
 </section>`;
-  return page({ title: `Contacto | ${B.name} · ${B.city}`, desc: `Contacta con ${B.name} en ${B.city}: ${B.phone}, WhatsApp, ${B.landline} o ${B.email}. Visita y presupuesto gratis en Zaragoza y hasta 40 min.`, bodyClass: 'is-page', current: 'contacto', main });
+  return page({ title: `Contacto y presupuesto gratis en Zaragoza | ${B.name}`, desc: `Contacta con ${B.name} en ${B.city}: ${B.phone}, WhatsApp, ${B.landline} o ${B.email}. Visita y presupuesto gratis en Zaragoza y hasta 40 min.`, bodyClass: 'is-page', current: 'contacto', main });
 }
 
 // ---------- Páginas legales (LSSI, RGPD y cookies) ----------
@@ -1034,6 +1166,9 @@ write('index.html', home());
 for (const s of services) write(`${s.slug}.html`, servicePage(s));
 write('quienes-somos.html', aboutPage());
 write('zonas.html', zonasPage());
+for (const l of localidades) write(`${l.slug}.html`, localidadPage(l));
+write('guias.html', guiasPage());
+for (const g of guias) write(`${g.slug}.html`, guiaPage(g));
 write('opiniones.html', reviewsPage());
 write('como-trabajamos.html', methodPage());
 write('contacto.html', contactPage());
@@ -1042,11 +1177,21 @@ write('privacidad.html', privacidad());
 write('cookies.html', cookiesPage());
 write('404.html', notFound());
 // Mapa del sitio y robots para Google
-const pagesForMap = ['index', ...destacados, ...services.map(s => s.slug).filter(s => !destacados.includes(s)), 'quienes-somos', 'zonas', 'opiniones', 'como-trabajamos', 'contacto', 'aviso-legal', 'privacidad', 'cookies'];
+const pagesForMap = ['index', ...destacados, ...services.map(s => s.slug).filter(s => !destacados.includes(s)), 'quienes-somos', 'zonas', ...localidades.map(l => l.slug), 'guias', ...guias.map(g => g.slug), 'opiniones', 'como-trabajamos', 'contacto', 'aviso-legal', 'privacidad', 'cookies'];
 const today = new Date().toISOString().slice(0, 10);
 const priority = k => k === 'index' ? '1.0' : destacados.includes(k) ? '0.9' : ['aviso-legal', 'privacidad', 'cookies'].includes(k) ? '0.2' : '0.7';
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pagesForMap.map(k => `  <url><loc>${pageUrl(k)}</loc><lastmod>${today}</lastmod><priority>${priority(k)}</priority></url>`).join('\n')}\n</urlset>\n`);
+// Imágenes de cada página para Google Imágenes
+const pageImages = k => {
+  const s = bySlug[k], g = GUIA[k];
+  const list = k === 'index' ? trabajos.slice(0, 6).map(t => t.img)
+    : s ? [s.img, ...trabajos.filter(t => t.services.includes(k)).map(t => t.img)]
+    : g ? [g.img] : k === 'quienes-somos' ? ['luis'] : [];
+  return [...new Set(list)].map(n => `<image:image><image:loc>${SITE}assets/images/${n}.jpg</image:loc></image:image>`).join('');
+};
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pagesForMap.map(k => `  <url><loc>${pageUrl(k)}</loc><lastmod>${today}</lastmod><priority>${priority(k)}</priority>${pageImages(k)}</url>`).join('\n')}\n</urlset>\n`);
+// Clave de IndexNow publicada en la raíz para que Bing la verifique
+write(`${B.indexNowKey}.txt`, B.indexNowKey);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 // Dominio propio en GitHub Pages: el archivo CNAME solo existe tras el lanzamiento
 if (B.launched) write('CNAME', B.domain + '\n'); else if (fs.existsSync(path.join(OUT, 'CNAME'))) fs.rmSync(path.join(OUT, 'CNAME'));
-console.log(`Generadas ${services.length + 10} páginas en ${OUT}`);
+console.log(`Generadas ${services.length + 11 + localidades.length + guias.length} páginas en ${OUT}`);

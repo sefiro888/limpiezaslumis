@@ -19,6 +19,8 @@ export const business = {
   zoneMinutes: 40,
   // Primer aniversario (octubre de 2026): aviso en la cinta superior y sección en Quiénes somos. Poner false para quitar el aviso.
   anniversary: true,
+  // Clave de IndexNow: avisa a Bing de las páginas nuevas o cambiadas (scripts/indexnow.mjs).
+  indexNowKey: '3570f03b36de0fcd1827ad8762e20067',
   // Datos del titular para el aviso legal y la política de privacidad (LSSI y RGPD).
   owner: 'Luis Hernando Arellano',
   nif: 'Y9171718E',
@@ -1138,7 +1140,7 @@ export const zonas = {
     ['Este', 'A-2 dirección Barcelona y ribera del Ebro', ['La Puebla de Alfindén', 'Pastriz', 'Alfajarín', 'Villamayor de Gállego', 'El Burgo de Ebro', 'Fuentes de Ebro']],
   ],
   poligonos: ['PLA-ZA', 'Malpica', 'Cogullada', 'El Portazgo', 'Empresarium', 'Centrovía (La Muela)'],
-  centros: ['Puerto Venecia', 'Grancasa', 'Augusta', 'Aragonia', 'Plaza Imperial (Utebo)', 'Utrillas Plaza'],
+  centros: ['Puerto Venecia', 'Grancasa', 'Augusta', 'Aragonia', 'Plaza Imperial', 'Utrillas Plaza'],
   faq: [
     ['¿Hasta dónde os desplazáis?', 'Hasta unos 40 minutos en coche desde Zaragoza. Dentro de ese radio trabajamos en barrios, municipios, polígonos y centros comerciales.'],
     ['¿La visita para el presupuesto es gratis?', 'Sí. En toda la zona, Zaragoza y hasta unos 40 minutos alrededor, vamos a ver el espacio sin coste y te damos el presupuesto gratis y sin compromiso.'],

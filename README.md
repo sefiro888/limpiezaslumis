@@ -61,3 +61,10 @@ Incluye: banner superior en movimiento, cinta animada de servicios, reserva ráp
 - Datos estructurados (JSON-LD) en todas las páginas: empresa, migas de pan y, en servicios, ficha del servicio y preguntas frecuentes (`jsonLd()` en build.mjs).
 - Nueva página `zonas.html` (barrios, municipios a menos de 40 min, polígonos y centros comerciales). Datos en `zonas` de content.mjs.
 - Imágenes en WebP (`assets/images/*.webp`); los JPG se conservan solo para generar las tarjetas de WhatsApp. Para añadir una foto nueva: guardar el JPG y crear su `.webp` (y `-sm.webp` de 640 px).
+
+## SEO (bloque B, 22/10/2026)
+
+- 10 páginas de localidades (`limpieza-<pueblo>.html`) y 5 guías (`guia-*.html`, índice en `guias.html`). Contenido en `scripts/content-seo.mjs`. Cada localidad tiene texto propio: no crear páginas servicio × pueblo (Google lo considera spam).
+- Trabajos reales: `trabajos` en content.mjs (fotos `assets/images/real-*`, logotipos de clientes difuminados).
+- Mapa del sitio con imágenes. Accesibilidad sin errores (axe). Subtítulos descriptivos en los vídeos (`assets/video/*.vtt`).
+- IndexNow (Bing): tras publicar cambios, ejecutar `node scripts/indexnow.mjs`. La clave está en `business.indexNowKey` y se publica como `<clave>.txt`.
