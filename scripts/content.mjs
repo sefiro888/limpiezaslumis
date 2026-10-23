@@ -1135,7 +1135,7 @@ export const zonas = {
   municipios: [
     ['Oeste', 'A-68 y N-232', ['Utebo', 'Casetas', 'Monzalbarba', 'Sobradiel', 'Pinseque', 'La Joyosa', 'Torres de Berrellén', 'Alagón', 'Figueruelas', 'Pedrola']],
     ['Sur', 'A-23 dirección Teruel', ['Cuarte de Huerva', 'Cadrete', 'María de Huerva', 'Botorrita', 'Mozota', 'Muel']],
-    ['Suroeste', 'A-2 dirección Madrid', ['La Muela', 'Garrapinillos', 'Épila']],
+    ['Suroeste', 'A-2 dirección Madrid', ['La Muela', 'Garrapinillos']],
     ['Norte', 'A-23 dirección Huesca y valle del Gállego', ['Villanueva de Gállego', 'Zuera', 'San Mateo de Gállego', 'Montañana', 'Peñaflor de Gállego']],
     ['Este', 'A-2 dirección Barcelona y ribera del Ebro', ['La Puebla de Alfindén', 'Pastriz', 'Alfajarín', 'Villamayor de Gállego', 'El Burgo de Ebro', 'Fuentes de Ebro']],
   ],

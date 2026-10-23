@@ -1,10 +1,11 @@
 // Contenido SEO de Limpiezas Lumis: páginas de localidades y guías.
+// Tiempos en coche calculados el 23/10/2026 desde el local (C/ Monasterio de Siresa, 34) con OpenStreetMap, sin tráfico.
 // Cada localidad tiene texto propio (Google penaliza las páginas casi iguales en las que solo cambia el nombre).
 // No se inventan trabajos ni clientes: cuando Lumis confirme trabajos reales en una localidad, se añaden en «trabajosReales».
 
 export const localidades = [
   {
-    slug: 'limpieza-utebo', name: 'Utebo', dir: 'oeste', via: 'la A-68 y la N-232', tiempo: 'unos 15 minutos',
+    slug: 'limpieza-utebo', name: 'Utebo', dir: 'oeste', via: 'la A-68 y la N-232', tiempo: 'unos 20–25 minutos',
     intro: 'Utebo es prácticamente una continuación de Zaragoza por el oeste: un municipio grande, con barrios de pisos, zonas de adosados y chalés, comercios en el casco urbano y naves en sus áreas industriales.',
     texto: [
       'En las comunidades de vecinos de Utebo trabajamos con un calendario fijo de portal, escaleras, ascensor y cristales de la entrada, para que la limpieza no dependa de que alguien se acuerde de avisar.',
@@ -32,7 +33,7 @@ export const localidades = [
     ],
   },
   {
-    slug: 'limpieza-cadrete', name: 'Cadrete', dir: 'sur', via: 'la A-23 en dirección Teruel', tiempo: 'unos 15–20 minutos',
+    slug: 'limpieza-cadrete', name: 'Cadrete', dir: 'sur', via: 'la A-23 en dirección Teruel', tiempo: 'unos 25 minutos',
     intro: 'Cadrete, junto a Cuarte de Huerva, combina el casco del pueblo con urbanizaciones de chalés y viviendas con jardín, muy buscadas por familias que trabajan en Zaragoza.',
     texto: [
       'En las casas con jardín y terraza de Cadrete los trabajos que más se piden son la limpieza de cristales y cerramientos, terrazas, toldos y fachadas a pie de calle, sobre todo al cambiar de estación.',
@@ -60,7 +61,7 @@ export const localidades = [
     ],
   },
   {
-    slug: 'limpieza-la-muela', name: 'La Muela', dir: 'suroeste', via: 'la A-2 en dirección Madrid', tiempo: 'unos 20 minutos',
+    slug: 'limpieza-la-muela', name: 'La Muela', dir: 'suroeste', via: 'la A-2 en dirección Madrid', tiempo: 'unos 25 minutos',
     intro: 'La Muela está en lo alto de la meseta, junto a la A-2, y combina el pueblo y sus urbanizaciones de chalés con una zona empresarial y logística muy activa.',
     texto: [
       'Para las empresas de la zona industrial y logística de La Muela, como las del área de Centrovía, limpiamos oficinas, vestuarios, comedores de personal y zonas comunes, fuera del horario de trabajo si hace falta.',
@@ -74,7 +75,7 @@ export const localidades = [
     ],
   },
   {
-    slug: 'limpieza-villanueva-de-gallego', name: 'Villanueva de Gállego', dir: 'norte', via: 'la A-23 en dirección Huesca', tiempo: 'unos 15 minutos',
+    slug: 'limpieza-villanueva-de-gallego', name: 'Villanueva de Gállego', dir: 'norte', via: 'la A-23 en dirección Huesca', tiempo: 'unos 30 minutos',
     intro: 'Villanueva de Gállego, en la ribera del Gállego y muy bien comunicada con Zaragoza, ha sumado barrios residenciales nuevos a su casco tradicional y cuenta con zona industrial.',
     texto: [
       'En los barrios residenciales de Villanueva limpiamos viviendas y comunidades: portales, escaleras, ascensores, cristales y garajes.',
@@ -83,7 +84,7 @@ export const localidades = [
     tipos: ['Barrios residenciales', 'Comunidades y garajes', 'Comercios', 'Naves y oficinas'],
     servicios: ['comunidades', 'garajes', 'pisos-viviendas', 'cristales', 'oficinas', 'naves'],
     faq: [
-      ['¿Trabajáis en Villanueva de Gállego?', 'Sí, está a unos 15 minutos de Zaragoza y forma parte de nuestra zona de trabajo habitual.'],
+      ['¿Trabajáis en Villanueva de Gállego?', 'Sí, está a unos 30 minutos de nuestro local en Zaragoza y forma parte de nuestra zona de trabajo habitual.'],
       ['¿Hacéis limpieza de comunidades con calendario fijo?', 'Sí, con el día y la frecuencia que acordemos con la comunidad.'],
     ],
   },
@@ -102,7 +103,7 @@ export const localidades = [
     ],
   },
   {
-    slug: 'limpieza-la-puebla-de-alfinden', name: 'La Puebla de Alfindén', dir: 'este', via: 'la A-2 en dirección Barcelona', tiempo: 'unos 15 minutos',
+    slug: 'limpieza-la-puebla-de-alfinden', name: 'La Puebla de Alfindén', dir: 'este', via: 'la A-2 en dirección Barcelona', tiempo: 'unos 15–20 minutos',
     intro: 'La Puebla de Alfindén, al este de Zaragoza, es conocida por su gran zona industrial junto a la A-2, que comparte con el polígono de Malpica, y por sus barrios residenciales en crecimiento.',
     texto: [
       'Muchas empresas de la zona industrial de La Puebla necesitan limpieza de oficinas, vestuarios, comedores y naves, con horarios fuera de turno. Nos adaptamos a ello y trabajamos con un plan fijo.',
@@ -116,7 +117,7 @@ export const localidades = [
     ],
   },
   {
-    slug: 'limpieza-alagon', name: 'Alagón', dir: 'oeste', via: 'la A-68', tiempo: 'unos 25 minutos',
+    slug: 'limpieza-alagon', name: 'Alagón', dir: 'oeste', via: 'la A-68', tiempo: 'unos 30 minutos',
     intro: 'Alagón, cerca de la confluencia del Jalón con el Ebro, es la cabecera de su comarca, con un casco histórico, mucho comercio y zonas de nuevas viviendas.',
     texto: [
       'En Alagón limpiamos viviendas, comunidades y locales comerciales del centro, incluidos escaparates y cristales a pie de calle.',
@@ -125,12 +126,12 @@ export const localidades = [
     tipos: ['Comercios y escaparates', 'Viviendas', 'Comunidades', 'Oficinas'],
     servicios: ['cristales', 'limpieza-general', 'pisos-viviendas', 'comunidades', 'oficinas', 'persianas'],
     faq: [
-      ['¿Os desplazáis a Alagón?', 'Sí, está a unos 25 minutos de Zaragoza. La visita y el presupuesto son gratis.'],
+      ['¿Os desplazáis a Alagón?', 'Sí, está a unos 30 minutos de Zaragoza. La visita y el presupuesto son gratis.'],
       ['¿Limpiáis escaparates de comercios?', 'Sí, por dentro y por fuera, con marcos y rótulos a pie de calle.'],
     ],
   },
   {
-    slug: 'limpieza-fuentes-de-ebro', name: 'Fuentes de Ebro', dir: 'sureste', via: 'la N-232 en dirección Alcañiz', tiempo: 'unos 25–30 minutos',
+    slug: 'limpieza-fuentes-de-ebro', name: 'Fuentes de Ebro', dir: 'sureste', via: 'la N-232 en dirección Alcañiz', tiempo: 'unos 25 minutos',
     intro: 'Fuentes de Ebro, río abajo de Zaragoza, combina el casco del pueblo con zonas de viviendas nuevas y actividad industrial.',
     texto: [
       'En Fuentes de Ebro limpiamos viviendas y comunidades, cristales, persianas y garajes, y también oficinas y naves de empresas de la zona.',
