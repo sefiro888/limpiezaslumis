@@ -216,6 +216,7 @@ const CRUMB = { guias: 'Guías y consejos', 'quienes-somos': 'Quiénes somos', z
 const AREA = [{ '@type': 'City', name: B.city }, { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: 41.6488, longitude: -0.8891 }, geoRadius: 45000 }];
 const VIDEOS = {
   'lumis-trabajo': { name: 'Limpieza de cristales en Zaragoza: trabajo real de Limpiezas Lumis', desc: 'Limpieza de la cristalera de la fachada de un restaurante en Zaragoza.', date: '2026-09-29', dur: 'PT8S' },
+  'lumis-piso': { name: 'Limpieza de pisos en Zaragoza: resultado final de un piso limpiado por Lumis', desc: 'Recorrido sin sonido por un piso de Zaragoza tras la limpieza a fondo de Limpiezas Lumis: salón, parquet y terraza.', date: '2026-12-17', dur: 'PT40S' },
   'lumis-oficina': { name: 'Limpieza de oficinas en Zaragoza: Luis, de Limpiezas Lumis, trabajando', desc: 'Luis limpia ventanas, mobiliario y equipos de una oficina en Zaragoza.', date: '2026-10-22', dur: 'PT18S' },
 };
 const faqNode = list => ({ '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
@@ -313,6 +314,14 @@ const compareBlock = (pair, label) => `<div class="cmp" data-compare style="--po
 <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después: ${esc(label)}">
 </div>`;
 
+const compareReal = r => `<div class="cmp cmp-real" data-compare style="--pos:50%;aspect-ratio:${r.w}/${r.h}">
+<img src="assets/images/${r.pair}-despues.webp" alt="${esc(r.label)}: después de la limpieza, trabajo real de Limpiezas Lumis" width="${r.w}" height="${r.h}" loading="lazy">
+<div class="cmp-before"><img src="assets/images/${r.pair}-antes.webp" alt="${esc(r.label)}: antes de la limpieza, trabajo real de Limpiezas Lumis" width="${r.w}" height="${r.h}" loading="lazy"></div>
+<span class="cmp-tag cmp-tag-l">Antes</span><span class="cmp-tag cmp-tag-r">Después</span>
+<div class="cmp-handle" aria-hidden="true"><span>${icon('chevron')}${icon('chevron')}</span></div>
+<input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después: ${esc(r.label)}">
+</div>`;
+
 const serviceCard = (s, extra = '') => `<a class="card reveal" href="${s.slug}.html" data-cat="${s.category}"${extra}>
 <div class="card-media">${img(s.img, `${s.title} en ${B.city}`, { sizes: '(max-width: 760px) 40vw, 24vw' })}<span class="card-cat">${groups.find(g => g.id === s.category).label}</span>${isFeat(s) ? '<span class="card-star">Destacado</span>' : ''}</div>
 <div class="card-body"><h3>${s.title}</h3><p>${esc(s.card)}</p><div class="card-foot"><span class="tags">${s.tags.map(t => `<i>${t}</i>`).join('')}</span><span class="card-go">${icon('up')}</span></div></div>
@@ -324,7 +333,7 @@ const realGallery = (list, { eyebrow = 'Trabajos reales', title = 'Trabajos real
 <section class="sec real-works">
 <div class="wrap">
 <div class="sec-head reveal"><div><span class="eyebrow">${icon('camera')} ${eyebrow}</span><h2>${title}</h2></div>${lead ? `<p>${lead}</p>` : ''}</div>
-<div class="real-grid${list.reduce((n, t) => n + (t.wide ? 2 : 1), 0) === 2 ? ' two' : ''}">${list.map((t, i) => `<figure class="real-item${t.wide ? ' wide' : ''} reveal" style="--d:${(i % 3) * 70}ms"><div class="real-media">${realImg(t, t.wide ? '(max-width: 760px) 92vw, 62vw' : '(max-width: 760px) 92vw, 31vw')}<span class="real-badge">${icon('check')} Trabajo real</span></div><figcaption><b>${esc(t.title)}</b><span>${esc(t.desc)}</span></figcaption></figure>`).join('')}</div>
+<div class="real-grid${list.reduce((n, t) => n + (t.wide ? 2 : 1), 0) === 2 ? ' two' : ''}">${list.map((t, i) => `<figure class="real-item${t.wide ? ' wide' : ''} reveal" style="--d:${(i % 3) * 70}ms"><div class="real-media">${realImg(t, t.wide ? '(max-width: 760px) 92vw, 62vw' : '(max-width: 760px) 92vw, 31vw')}<span class="real-badge${t.badge ? ' is-' + (t.badge === 'Antes' ? 'antes' : 'proceso') : ''}">${icon('check')} ${t.badge ? t.badge : 'Trabajo real'}</span></div><figcaption><b>${esc(t.title)}</b><span>${esc(t.desc)}</span></figcaption></figure>`).join('')}</div>
 </div>
 </section>` : '';
 
@@ -585,8 +594,8 @@ ${stepsBlock(s.steps)}
 
 ${s.compare ? `<section class="sec results" id="antes-despues">
 <div class="wrap results-grid">
-<div class="results-copy reveal"><span class="eyebrow">${icon('sun')} Antes y después</span><h2>La diferencia <em>se ve.</em></h2><p>Desliza sobre la imagen para comparar una escena antes y después de la limpieza.</p><p class="note">Escena ilustrativa creada para esta web; no corresponde a un trabajo concreto.</p></div>
-<div class="reveal">${compareBlock(s.compare, s.label)}<p class="cmp-help">${icon('arrow')} Arrastra, toca o usa las flechas del teclado</p></div>
+<div class="results-copy reveal"><span class="eyebrow">${icon('sun')} Antes y después</span><h2>La diferencia <em>se ve.</em></h2><p>Desliza sobre la imagen para comparar una escena antes y después de la limpieza.</p>${s.compareReal ? '<p class="note">Foto real de un trabajo de Lumis en Zaragoza.</p>' : '<p class="note">Escena ilustrativa creada para esta web; no corresponde a un trabajo concreto.</p>'}</div>
+<div class="reveal">${s.compareReal ? compareReal(s.compareReal) : compareBlock(s.compare, s.label)}<p class="cmp-help">${icon('arrow')} Arrastra, toca o usa las flechas del teclado</p></div>
 </div>
 </section>` : ''}
 

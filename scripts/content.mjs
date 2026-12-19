@@ -310,7 +310,7 @@ export const services = [
     related: ['cristales', 'comunidades', 'persianas'],
   },
   {
-    slug: 'pisos-viviendas', label: 'Pisos y viviendas', title: 'Limpieza de pisos y viviendas', img: 'viviendas', category: 'hogar', compare: 'interiores',
+    slug: 'pisos-viviendas', label: 'Pisos y viviendas', title: 'Limpieza de pisos y viviendas', img: 'viviendas', category: 'hogar', video: 'lumis-piso', compare: 'interiores', compareReal: { pair: 'real-piso-cocina', w: 1152, h: 1536, label: 'Cocina de un piso' },
     line: 'Qué gusto estar en casa.',
     card: 'Limpieza periódica o a fondo de cocina, baños, dormitorios y zonas comunes de tu casa.',
     tags: ['Periódica', 'A fondo', 'Mudanzas'],
@@ -1163,4 +1163,13 @@ export const trabajos = [
   { img: 'real-cristales-oficina', w: 1536, h: 609, wide: true, title: 'Fachada acristalada de una oficina', desc: 'Cristales a pie de calle, por dentro y por fuera.', alt: 'Limpieza de cristales de la fachada de una oficina en Zaragoza', services: ['cristales', 'oficinas'] },
   { img: 'real-escaparates-galeria', w: 1200, h: 1600, title: 'Escaparates de una galería comercial', desc: 'Grandes cristaleras de locales en zona comercial.', alt: 'Limpieza de escaparates en una galería comercial de Zaragoza', services: ['cristales'] },
   { img: 'real-cristales-local-2', w: 1200, h: 1600, title: 'Esquina acristalada', desc: 'El mismo local, visto desde la otra calle.', alt: 'Cristaleras limpias de un local en esquina en Zaragoza', services: ['cristales'] },
+  { img: 'real-piso-cocina-despues', w: 1152, h: 1536, title: 'Cocina de un piso, tras la limpieza a fondo', desc: 'Encimera despejada, fregadero, azulejos y suelo, listos para vivir.', alt: 'Cocina de un piso en Zaragoza después de la limpieza a fondo de Limpiezas Lumis', services: ['pisos-viviendas', 'limpieza-general'] },
+  { img: 'real-piso-salon-despues', w: 1536, h: 1152, title: 'Salón de un piso en Zaragoza', desc: 'Parquet limpio, polvo fuera de muebles y radiador, todo en su sitio.', alt: 'Salón de un piso limpio con parquet y sofá en Zaragoza tras la limpieza de Limpiezas Lumis', services: ['pisos-viviendas'] },
+  { img: 'real-piso-terraza-suelo', w: 1152, h: 1536, title: 'Suelo de la terraza de un piso', desc: 'Baldosas y sumidero limpios, sin restos ni manchas.', alt: 'Suelo de la terraza de un piso en Zaragoza limpio, con baldosas y sumidero', services: ['pisos-viviendas', 'terrazas'] },
+  { img: 'real-piso-bano-ducha', badge: 'En proceso', w: 1152, h: 1536, title: 'Baño de un piso: limpieza de la mampara y los azulejos', desc: 'Quitando cal y marcas de la mampara y la pared de la ducha.', alt: 'Operario de Limpiezas Lumis limpiando la mampara y los azulejos de un baño en Zaragoza', services: ['pisos-viviendas'] },
+  { img: 'real-piso-cocina-proceso', badge: 'En proceso', w: 1536, h: 1152, title: 'Cocina de un piso: armarios por dentro y por fuera', desc: 'Limpieza de armarios, encimera y electrodomésticos, de arriba abajo.', alt: 'Operaria de Limpiezas Lumis subida a una escalera limpiando los armarios de una cocina en Zaragoza', services: ['pisos-viviendas', 'limpieza-general'] },
+  { img: 'real-piso-salon-antes', badge: 'En proceso', w: 1152, h: 1536, title: 'Salón de un piso: empezando la limpieza', desc: 'Balcón, radiador y suelo, antes de dejarlo todo listo.', alt: 'Operario de Limpiezas Lumis limpiando la cristalera del balcón de un salón en Zaragoza', services: ['pisos-viviendas', 'cristales'] },
+  { img: 'real-piso-bano-trabajo', badge: 'En proceso', w: 1152, h: 1536, title: 'Baño de un piso: sanitarios y ducha', desc: 'Cal, juntas y sanitarios, uno a uno.', alt: 'Operaria de Limpiezas Lumis limpiando un baño en Zaragoza', services: ['pisos-viviendas'] },
+  { img: 'real-piso-habitacion', badge: 'Antes', w: 1536, h: 1152, title: 'Dormitorio de un piso', desc: 'Paredes, rodapiés, enchufes y suelo del dormitorio.', alt: 'Dormitorio de un piso en Zaragoza antes de la limpieza a fondo de Limpiezas Lumis', services: ['pisos-viviendas'] },
+  { img: 'real-piso-ducha-antes', badge: 'Antes', w: 1152, h: 1536, title: 'Ducha con cal, antes de limpiar', desc: 'Así llegamos a la ducha: cal en el plato y en los azulejos.', alt: 'Plato de ducha y azulejos con cal antes de la limpieza de Limpiezas Lumis en Zaragoza', services: ['pisos-viviendas'] },
 ];
